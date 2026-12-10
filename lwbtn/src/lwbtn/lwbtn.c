@@ -93,7 +93,7 @@
  * \return          Current state of the button
  */
 static inline uint8_t
-prv_btn_get_state(lwbtn_t* lwobj, const lwbtn_btn_t* btn) {
+prv_btn_get_state(lwbtn_t* lwobj, lwbtn_btn_t* btn) {
 #if LWBTN_CFG_GET_STATE_MODE == LWBTN_GET_STATE_MODE_CALLBACK
     /* Callback only */
     return lwobj->get_state_fn(lwobj, btn);
