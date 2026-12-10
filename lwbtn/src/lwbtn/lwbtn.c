@@ -85,17 +85,29 @@
 #define LWBTN_CLICK_MAX_CONSECUTIVE(btn) LWBTN_CFG_CLICK_MAX_CONSECUTIVE
 #endif /* LWBTN_CFG_CLICK_MAX_CONSECUTIVE_DYNAMIC */
 
-/* Get button state */
+/**
+ * \brief           Get the current state of the button based on the configured mode
+ *
+ * \param           lwobj: LwBTN object instance
+ * \param           btn: Button instance
+ * \return          Current state of the button
+ */
+static inline uint8_t
+prv_btn_get_state(lwbtn_t* lwobj, const lwbtn_btn_t* btn) {
 #if LWBTN_CFG_GET_STATE_MODE == LWBTN_GET_STATE_MODE_CALLBACK
-#define LWBTN_BTN_GET_STATE(lwobj, btn) ((lwobj)->get_state_fn((lwobj), (btn)))
+    /* Callback only */
+    return lwobj->get_state_fn(lwobj, btn);
 #elif LWBTN_CFG_GET_STATE_MODE == LWBTN_GET_STATE_MODE_MANUAL
-#define LWBTN_BTN_GET_STATE(lwobj, btn) ((btn)->curr_state)
+    /* Manual only */
+    return btn->curr_state;
 #elif LWBTN_CFG_GET_STATE_MODE == LWBTN_GET_STATE_MODE_CALLBACK_OR_MANUAL
-#define LWBTN_BTN_GET_STATE(lwobj, btn)                                                                                \
-    (((btn)->flags & LWBTN_FLAG_MANUAL_STATE)                                                                          \
-         ? ((btn)->curr_state)                                                                                         \
-         : (((lwobj)->get_state_fn != NULL) ? ((lwobj)->get_state_fn((lwobj), (btn))) : 0))
+    /* Manual or callback */
+    if (btn->flags & LWBTN_FLAG_MANUAL_STATE) {
+        return btn->curr_state;
+    }
+    return lwobj->get_state_fn != NULL ? lwobj->get_state_fn(lwobj, btn) : 0;
 #endif
+}
 
 /* Default button group instance */
 static lwbtn_t lwbtn_default;
@@ -150,7 +162,7 @@ prv_process_btn(lwbtn_t* lwobj, lwbtn_btn_t* btn, lwbtn_time_t mstime) {
     btn->time_last_process = mstime;
 
     /* Get button state */
-    new_state = LWBTN_BTN_GET_STATE(lwobj, btn);
+    new_state = prv_btn_get_state(lwobj, btn);
 
     /*
      * First state must be "inactive" before
