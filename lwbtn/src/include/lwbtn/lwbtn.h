@@ -181,6 +181,8 @@ uint8_t lwbtn_reset(lwbtn_t* lwobj, lwbtn_btn_t* btn);
 uint8_t lwbtn_is_btn_active(const lwbtn_btn_t* btn);
 uint8_t lwbtn_is_btn_pressed_at_least(const lwbtn_btn_t* btn, lwbtn_time_t min_time);
 uint8_t lwbtn_is_btn_pressed_between(const lwbtn_btn_t* btn, lwbtn_time_t min_time, lwbtn_time_t max_time);
+void lwbtn_btn_set_arg(lwbtn_btn_t* btn, void* arg);
+void* lwbtn_btn_get_arg(const lwbtn_btn_t* btn);
 
 /* State function */
 #if LWBTN_CFG_GET_STATE_MODE != LWBTN_GET_STATE_MODE_CALLBACK || __DOXYGEN__
@@ -228,6 +230,8 @@ uint8_t lwbtn_click_get_count(const lwbtn_btn_t* btn);
  *                      Can be set to `NULL` if \ref LWBTN_CFG_GET_STATE_MODE is NOT set to \ref
  * LWBTN_GET_STATE_MODE_CALLBACK
  * \param[in]       evt_fn: Button event function callback
+ * \note            Initialization clears and restores the LwBTN instance and button structures.
+ *                  Set user arguments after calling this function.
  * \sa              lwbtn_init_ex
  */
 #define lwbtn_init(btns, btns_cnt, get_state_fn, evt_fn) lwbtn_init_ex(NULL, btns, btns_cnt, get_state_fn, evt_fn)

@@ -399,8 +399,20 @@ int
 test_run(void) {
     test_passed = 0;
 
+    int user_arg;
+
     /* Define buttons */
+    btns[0].arg = &user_arg;
     lwbtn_init_ex(NULL, btns, sizeof(btns) / sizeof(btns[0]), prv_btn_get_state, prv_btn_event);
+    if (lwbtn_btn_get_arg(&btns[0]) != NULL) {
+        printf(ANSI_COLOR_RED "Button argument was not cleared by initialization\r\n" ANSI_COLOR_RESET);
+        test_passed = -1;
+    }
+    lwbtn_btn_set_arg(&btns[0], &user_arg);
+    if (lwbtn_btn_get_arg(&btns[0]) != &user_arg) {
+        printf(ANSI_COLOR_RED "Button argument set/get failed\r\n" ANSI_COLOR_RESET);
+        test_passed = -1;
+    }
 
     /* Counter simulates ms tick */
     for (size_t i = 0; i < MAX_TIME_MS; ++i) {

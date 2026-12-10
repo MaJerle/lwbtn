@@ -400,6 +400,8 @@ prv_process_btn(lwbtn_t* lwobj, lwbtn_btn_t* btn, lwbtn_time_t mstime) {
  * \param[in]       get_state_fn: Pointer to function providing button state on demand.
  *                      May be set to `NULL` when \ref LWBTN_CFG_GET_STATE_MODE is set to manual.
  * \param[in]       evt_fn: Button event function callback
+ * \note            Initialization clears and restores the LwBTN instance and button structures.
+ *                  Set user arguments after calling this function.
  * \return          `1` on success, `0` otherwise
  */
 uint8_t
@@ -533,6 +535,28 @@ lwbtn_set_btn_state(lwbtn_btn_t* btn, uint8_t state) {
 uint8_t
 lwbtn_is_btn_active(const lwbtn_btn_t* btn) {
     return btn != NULL && (btn->flags & LWBTN_FLAG_ONPRESS_SENT);
+}
+
+/**
+ * \brief           Set the user argument for a button.
+ *
+ * \param[in]       btn: Button instance
+ * \param[in]       arg: User-defined argument
+ */
+void
+lwbtn_btn_set_arg(lwbtn_btn_t* btn, void* arg) {
+    btn->arg = arg;
+}
+
+/**
+ * \brief           Get the user argument for a button.
+ *
+ * \param[in]       btn: Button instance
+ * \return          User-defined argument
+ */
+void*
+lwbtn_btn_get_arg(const lwbtn_btn_t* btn) {
+    return btn->arg;
 }
 
 /**
