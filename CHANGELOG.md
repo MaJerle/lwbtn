@@ -2,6 +2,8 @@
 
 ## Develop
 
+- Added getters and setters for user argument
+
 ## v1.4.0
 
 - `lwbtn_reset`: when `btn` is non-NULL, reset only that button; otherwise reset all buttons of `lwobj` (default instance when `NULL`)
